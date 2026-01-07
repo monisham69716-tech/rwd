@@ -1,0 +1,40 @@
+import React, { useState } from "react";
+
+function JobPredictor() {
+  const [skill, setSkill] = useState("");
+  const [job, setJob] = useState("");
+
+  const predictJob = () => {
+    if (skill === "programming") {
+      setJob("Software Developer");
+    } else if (skill === "design") {
+      setJob("UI/UX Designer");
+    } else if (skill === "data") {
+      setJob("Data Analyst");
+    } else if (skill === "network") {
+      setJob("Network Engineer");
+    } else {
+      setJob("Please select a skill");
+    }
+  };
+
+  return (
+    <div className="container">
+      <h2>Future Job Predictor</h2>
+
+      <select onChange={(e) => setSkill(e.target.value)}>
+        <option value="">Select Your Skill</option>
+        <option value="programming">Programming</option>
+        <option value="design">Design</option>
+        <option value="data">Data Analysis</option>
+        <option value="network">Networking</option>
+      </select>
+
+      <button onClick={predictJob}>Predict Job</button>
+
+      <p className="result">{job}</p>
+    </div>
+  );
+}
+
+export default JobPredictor;
